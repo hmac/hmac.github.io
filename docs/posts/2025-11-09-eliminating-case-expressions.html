@@ -7,188 +7,19 @@
   <link rel="stylesheet" href="../css/syntax.css" />
   <link rel="alternate" type="application/atom+xml" title="hmac.dev" href="../atom.xml" />
   <link rel="alternate" type="application/rss+xml" title="hmac.dev" href="../rss.xml" />
-  <style>
-    @font-face {
-      font-family: "Latin Modern Math";
-      src: url("/fonts/latinmodern-math.woff2") format("woff2");
-    }
-
-    math {
-      font-family: "Latin Modern Math", math;
-    }
-
-    html {
-      height: 100%;
-    }
-
-    body {
-      height: 100%;
-      background-color: #fff;
-      margin: 0px 0px 0px 0px;
-    }
-
-    .main {
-      min-height: 100%;
-      max-width: 900px;
-      font-family: Helvetica Neue;
-      font-size: 16px;
-      line-height: 2em;
-    }
-
-    .content {
-      margin: 0px auto 0px auto;
-      padding-bottom: 8px;
-      padding-left: 10px;
-      padding-right: 10px;
-      color: #333;
-      font-size: 1.1em;
-    }
-
-    code:not(.sourceCode) {
-      background-color: #fffdf9;
-      color: #444;
-    }
-
-    .content pre {
-      background-color: #f7f5ef;
-      padding: 12px 16px;
-      overflow-x: auto;
-      border-radius: 4px;
-      line-height: 1.5;
-    }
-
-    .content pre code {
-      background-color: transparent;
-      font-size: 0.8em;
-      background-color: #f7f5ef;
-    }
-
-    /* Break out of the text column: 80% of the viewport, but never narrower
-       than the column itself. */
-    .content img.wide {
-      display: block;
-      width: max(100%, 80vw);
-      max-width: none;
-      position: relative;
-      left: 50%;
-      transform: translateX(-50%);
-    }
-
-    div.sourceCode {
-      padding: 5px;
-    }
-
-    @media (min-width: 701px) {
-      .main {
-        margin: 0px auto 0px auto;
-      }
-    }
-
-    @media (max-width: 700px) {
-      .main {
-        margin: 0px 0px 0px 0px;
-      }
-
-      .content {
-        max-width: 600px;
-        margin: 0px auto 0px auto;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .main {
-        margin: 0px 0px 0px 0px;
-      }
-
-      .content {
-        max-width: 700px;
-        margin: 0px 8px 0px 8px;
-      }
-
-      .sourceCode {
-        font-size: 13px;
-      }
-    }
-
-    h1,
-    h2,
-    h3 {
-      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-      font-weight: normal;
-    }
-
-    ol#post-list {
-      list-style-type: none
-    }
-
-    #header {
-      border-bottom: 1px solid black;
-      padding: 10px 0px 10px 0px;
-      position: relative;
-      min-height: 30px;
-    }
-
-    #header a {
-      text-decoration: none;
-    }
-
-    #header #back {
-      position: absolute;
-      left: 0;
-    }
-
-    #header #date {
-      position: absolute;
-      right: 1em;
-    }
-
-    #header #name {
-      position: absolute;
-      right: 1em;
-    }
-
-    a {
-      text-decoration: none;
-      color: #e6851f;
-    }
-
-    a:visited {
-      text-decoration: none;
-      color: #e6851f;
-    }
-
-    a:hover {
-      text-decoration: none;
-      color: #233248;
-    }
-
-    .post-link {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 1em;
-    }
-
-    .post-date {
-      color: #555;
-      font-size: 0.7em;
-      white-space: nowrap;
-    }
-
-    .project p {
-      margin-left: 1em;
-    }
-  </style>
+  <link rel="stylesheet" href="../css/site.css" />
 </head>
   <body>
     <div class="main">
       <div id="header">
-        <a id="back" href="../">↩</a>
-        <div id="date">November  9, 2025</div>
+        <a id="back" href="../">hmac.dev</a>
       </div>
       <div class="content">
-        <h1 id="eliminating-case-expressions">Eliminating case expressions</h1>
-<p>A quick note to remind myself in future: case expressions can be implemented quite nicely via a combination of eliminators and CPS.</p>
+        <div class="title-block">
+          <h1>Eliminating case expressions</h1>
+          <span class="date">November  9, 2025</span>
+        </div>
+        <p>A quick note to remind myself in future: case expressions can be implemented quite nicely via a combination of eliminators and CPS.</p>
 <p>In <a href="https://github.com/hmac/tl">tl</a> I have a small functional language which compiles to a custom instruction sequence for a simple stack machine.
 All instructions are simple (and have analogues in real assembly languages) except for <code>case</code>, which is used to implement case expressions.</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode rust"><code class="sourceCode rust"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>Case(<span class="dt">Vec</span><span class="op">&lt;</span>(<span class="bu">Pattern</span><span class="op">,</span> <span class="dt">usize</span>)<span class="op">&gt;</span>)</span></code></pre></div>

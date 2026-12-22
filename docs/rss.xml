@@ -11,8 +11,7 @@
         <item>
     <title>Notes on Modular Arithmetic</title>
     <link>https://hmac.dev/posts/2026-12-22-modular-arithmetic.html</link>
-    <description><![CDATA[<h1 id="notes-on-modular-arithmetic">Notes on Modular Arithmetic</h1>
-<p>I did some work recently on arithmetic modulo large numbers, which as far as I know is mostly used in cryptography. Anyway, here are some things I learned.</p>
+    <description><![CDATA[<p>I did some work recently on arithmetic modulo large numbers, which as far as I know is mostly used in cryptography. Anyway, here are some things I learned.</p>
 <h2 id="big-integers">Big integers</h2>
 <p>A 64-bit register can represent unsigned integers up to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>64</mn></msup><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2^{64}-1</annotation></semantics></math>. For bigger numbers, we need more space. It seems a typical approach is, conceptually, to just use more 64-bit chunks to hold the higher digits</p>
 <pre><code>           chunk 2                     chunk 1
@@ -86,8 +85,7 @@ Then let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><sema
 <item>
     <title>Protecting our fridges</title>
     <link>https://hmac.dev/posts/2026-11-12-security.html</link>
-    <description><![CDATA[<h1 id="protecting-our-fridges">Protecting our fridges</h1>
-<p>Recent hacks on supermarket fridges and bomb hoaxes on flights have raised the topic of cyber security in public discourse. In the tech industry we’ve been painfully aware of the how insecure everything is, as we’ve seen a wave of vulnerabilities in every foundational software component on the planet. The source of this is of course recent LLMs, which are remarkably good at discovering vulnerabilities.</p>
+    <description><![CDATA[<p>Recent hacks on supermarket fridges and bomb hoaxes on flights have raised the topic of cyber security in public discourse. In the tech industry we’ve been painfully aware of the how insecure everything is, as we’ve seen a wave of vulnerabilities in every foundational software component on the planet. The source of this is of course recent LLMs, which are remarkably good at discovering vulnerabilities.</p>
 <p>Reactions to this from some people have been, to my mind, a bit weird. The UK government launched a “Be Ready” campaign which advised people to stockpile food. Others have suggested that what we need is better AI that can defend us and our companies.</p>
 <p>I don’t think these are right responses. In reality the attacks that take down public or public-facing infrastructure are unsophisticated. They take advantage of the complete neglect that most organisations have for their security. This is because investing in security doesn’t provide any tangible benefit: it hopefully reduces the risk of a future negative event, but it’s hard to tell by how much, or what the absolute risk is. So organisations will do the minimum necessary to feel reassured.</p>
 <p>There are two mechanisms which should provide a counterbalance to this: certification and insurance. But neither seem to work. Certifications like NCSC’s <a href="https://www.ncsc.gov.uk/cyberessentials/overview">Cyber Essentials</a> are box-ticking exercises which force the bare minimum of security, largely through installing antivirus software and documenting laborious approval processes which are never actually followed. Every company you’ve heard of that has been hacked will have this certification and more like it.</p>
@@ -103,8 +101,7 @@ Then let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><sema
 <item>
     <title>Things you can do with pointers</title>
     <link>https://hmac.dev/posts/2026-10-30-tagged-pointers.html</link>
-    <description><![CDATA[<h1 id="some-things-you-can-do-with-pointers">Some things you can do with pointers</h1>
-<p>Pointers are big! You can fit a lot in 8 bytes. Here are some cool things people have done with them.</p>
+    <description><![CDATA[<p>Pointers are big! You can fit a lot in 8 bytes. Here are some cool things people have done with them.</p>
 <h2 id="store-numbers">Store numbers</h2>
 <p>Numbers can be stored in many different ways, because there are many kinds of numbers. JS has two numeric types: <a href="https://262.ecma-international.org/#sec-ecmascript-language-types-number-type">Number</a> and <a href="https://262.ecma-international.org/#sec-ecmascript-language-types-bigint-type">BigInt</a>. Number is a double-precision floating point type, so in principal it only requires 8 bytes of space, but most JS engines will allocate numbers on the heap along with metadata that allows them to look up methods and properties dynamically. This is pretty typical of any dynamic language. In the V8 Javascript engine, a Number is stored on the heap as an 8 byte header followed by 8 bytes holding the actual number. In many scenarios this can be very wasteful: if we’re only dealing with smallish integers and ordinary arithmetic operations, we don’t need the extra space or dynamism. V8 mitigates this by defining a type <code>Smi</code> (small integer) which holds any integer that fits in 32 bits. An <code>Smi</code> looks like this:</p>
 <pre><code>            |----- 32 bits -----|----- 32 bits -----|
@@ -178,8 +175,7 @@ Long strings (&gt; 12 chars)
 <item>
     <title>Cloning Vecs</title>
     <link>https://hmac.dev/posts/2026-09-06-cloning-vecs.html</link>
-    <description><![CDATA[<h1 id="cloning-vecs">Cloning Vecs</h1>
-<p>The other day I hit a confusing case with <code>repeat_n</code> that took me a while to figure out.</p>
+    <description><![CDATA[<p>The other day I hit a confusing case with <code>repeat_n</code> that took me a while to figure out.</p>
 <p>I needed to allocate 64 <code>Vec</code>s which would each hold a lot of data, so I used <code>Vec::with_capacity</code> to create them with a large capacity up front and avoid the cost of growing. Instead of writing that out 64 times I used <code>repeat_n</code>:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode rust"><code class="sourceCode rust"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="pp">std::iter::</span>repeat_n(<span class="dt">Vec</span><span class="pp">::</span>with_capacity(<span class="dv">4096</span>)<span class="op">,</span> <span class="dv">64</span>)<span class="op">.</span>collect()</span></code></pre></div>
 <p>But this <a href="https://play.rust-lang.org/?version=stable&amp;mode=debug&amp;edition=2024&amp;gist=65f3a3c776e6cdfe6d24cc0643e39ff8">doesn’t actually</a> give 64 vectors each with a capacity of 4096, as you might expect.</p>
@@ -296,8 +292,7 @@ Long strings (&gt; 12 chars)
 <item>
     <title>Virtual Memory</title>
     <link>https://hmac.dev/posts/2026-08-27-virtual-memory.html</link>
-    <description><![CDATA[<h1 id="virtual-memory">Virtual memory</h1>
-<p>On modern operating systems, each process gets its own “virtual” 64-bit address space. <code>0x1234</code> in process A refers to a completely separate piece of memory from <code>0x1234</code> on process B. The actual physical location of the data could be anywhere in RAM. This has a number of benefits, primarily security and stability: it’s not possible for one process to access the memory of another process.</p>
+    <description><![CDATA[<p>On modern operating systems, each process gets its own “virtual” 64-bit address space. <code>0x1234</code> in process A refers to a completely separate piece of memory from <code>0x1234</code> on process B. The actual physical location of the data could be anywhere in RAM. This has a number of benefits, primarily security and stability: it’s not possible for one process to access the memory of another process.</p>
 <p>But while this approach has been used in every mainstream operating system for a long time, it’s actually really tricky to get it to run at an acceptable speed. Specific hardware features on the CPU must work closely with the operating system to get adequate performance, and some of these tricks opened the door for Meltdown, arguably the most famous and catastrophic security vulnerability in the past decade.</p>
 <p>So when a process loads or stores data at a particular virtual address, it needs to translate it to a physical address which tells the physical memory subsystem where to find it. This translation is done via a set of page tables. A process is given memory in contiguous chunks called pages, which are all the same size<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> - typically 4KiB, 2MiB or 1GiB. Each process has a page table stored in memory, set up by the OS when the process is created. A page table is conceptually a list of (virtual address, physical address) pairs, one for each allocated page. The actual structure in modern systems is a bit more complex, because it must strike a balance between lookup speed, memory usage and address space range.</p>
 <p>We’ll look at the page table design on x86_64 Linux, because it’s well-documented. Each process has 4 levels of page tables. The level 1 tables contain entries which point to physical memory pages. Entries in the level 2 tables point to level 1 tables. Entries in the level 3 tables point to level 2 tables, and ditto for level 4. The whole structure is a tree.</p>
@@ -731,8 +726,7 @@ for i in 0 .. len(B) {   ; now we iterate through the array
 <item>
     <title>A federated network for open source</title>
     <link>https://hmac.dev/posts/2026-05-04-a-federated-network-for-open-source.html</link>
-    <description><![CDATA[<h1 id="a-federated-network-for-open-source">A federated network for open source</h1>
-<p>GitHub is dying and people are starting to notice. Other forges are gaining popularity (<a href="https://sr.ht">SourceHut</a>, <a href="https://forgejo.org/">Forgejo</a>), new ones are springing up (<a href="https://ersc.io">ERSC</a>, <a href="https://code.storage">code.storage</a>) and there are some interesting decentralised options (<a href="https://radicle.xyz">Radicle</a>, <a href="https://tangled.org">Tangled</a>).</p>
+    <description><![CDATA[<p>GitHub is dying and people are starting to notice. Other forges are gaining popularity (<a href="https://sr.ht">SourceHut</a>, <a href="https://forgejo.org/">Forgejo</a>), new ones are springing up (<a href="https://ersc.io">ERSC</a>, <a href="https://code.storage">code.storage</a>) and there are some interesting decentralised options (<a href="https://radicle.xyz">Radicle</a>, <a href="https://tangled.org">Tangled</a>).</p>
 <p>I’m very interested in the decentralised approaches because I think depending on a single private entity for the open source ecosystem is a bad idea that we’re only now coming to realise and regret as a community.</p>
 <p>The core problems you need to solve with a decentralised approach are <em>who made this</em> and <em>who do I trust</em>. Most of the complexity in these systems comes down to how they answer these questions. As an industry right now we can’t reliably answer them, and this is at the heart of the supply chain security crisis that we find ourselves in.</p>
 <p>It’s not enough to solve this at the source code level, because we increasingly rely on public caches of built artefacts: docker images, pre-built binaries or shared libraries in package repositories, mirror servers, CI caches, Nix binary caches. It’s just too inefficient to build everything from source, every time. So we need to know <em>who built this binary</em> and <em>do I trust the builder</em>. There are projects that aim to tackle this as well, like <a href="https://slsa.dev/">SLSA</a> and <a href="https://github.com/nix-community/trustix">Trustix</a>.</p>
@@ -788,8 +782,7 @@ for i in 0 .. len(B) {   ; now we iterate through the array
 <item>
     <title>A Retrospective on Kite</title>
     <link>https://hmac.dev/posts/2026-05-02-kite-retrospective.html</link>
-    <description><![CDATA[<h1 id="a-retrospective-on-kite">A Retrospective on Kite</h1>
-<p>A couple of years ago I started working on a new programming language called Kite. The driving idea was: what would Haskell look like if it were invented today? I had spent the previous four years learning Haskell in my spare time and working on a large, mature Ruby codebase at my day job. It was clear to me that Haskell would solve two big problems we were struggling with at work:</p>
+    <description><![CDATA[<p>A couple of years ago I started working on a new programming language called Kite. The driving idea was: what would Haskell look like if it were invented today? I had spent the previous four years learning Haskell in my spare time and working on a large, mature Ruby codebase at my day job. It was clear to me that Haskell would solve two big problems we were struggling with at work:</p>
 <ul>
 <li>Low confidence in code correctness despite writing huge quantities of unit tests</li>
 <li>No good tools for enforcing modularisation</li>
@@ -870,8 +863,7 @@ map f (x:xs) = f x : map f xs</code></pre>
 <item>
     <title>Data type encodings</title>
     <link>https://hmac.dev/posts/2026-04-12-cata.html</link>
-    <description><![CDATA[<h1 id="data-type-encodings">Data type encodings</h1>
-<p>In the <a href="https://hmac.dev/posts/2025-11-09-eliminating-case-expressions.html">last post</a> I incorrectly said that the case eliminator for the List type was fold. Of course it isn’t, the type of <code>fold(r)</code> is</p>
+    <description><![CDATA[<p>In the <a href="https://hmac.dev/posts/2025-11-09-eliminating-case-expressions.html">last post</a> I incorrectly said that the case eliminator for the List type was fold. Of course it isn’t, the type of <code>fold(r)</code> is</p>
 <pre><code>b -&gt; (a -&gt; b -&gt; b) -&gt; List a -&gt; b</code></pre>
 <p>whereas the case eliminator for List is</p>
 <pre><code>b -&gt; (a -&gt; List a -&gt; b) -&gt; List a -&gt; b</code></pre>
@@ -987,8 +979,7 @@ eval : E -&gt; Int {
 <item>
     <title>Eliminating case expressions</title>
     <link>https://hmac.dev/posts/2025-11-09-eliminating-case-expressions.html</link>
-    <description><![CDATA[<h1 id="eliminating-case-expressions">Eliminating case expressions</h1>
-<p>A quick note to remind myself in future: case expressions can be implemented quite nicely via a combination of eliminators and CPS.</p>
+    <description><![CDATA[<p>A quick note to remind myself in future: case expressions can be implemented quite nicely via a combination of eliminators and CPS.</p>
 <p>In <a href="https://github.com/hmac/tl">tl</a> I have a small functional language which compiles to a custom instruction sequence for a simple stack machine.
 All instructions are simple (and have analogues in real assembly languages) except for <code>case</code>, which is used to implement case expressions.</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode rust"><code class="sourceCode rust"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>Case(<span class="dt">Vec</span><span class="op">&lt;</span>(<span class="bu">Pattern</span><span class="op">,</span> <span class="dt">usize</span>)<span class="op">&gt;</span>)</span></code></pre></div>
@@ -1072,8 +1063,7 @@ Possibly we adjust the eliminators so that each function argument takes an addit
 <item>
     <title>Teaching Functional Programming</title>
     <link>https://hmac.dev/posts/2023-08-11-teaching-fp.html</link>
-    <description><![CDATA[<h1 id="teaching-functional-programming">Teaching Functional Programming</h1>
-<p>I once TA’ed an undergraduate functional programming course and it was the
+    <description><![CDATA[<p>I once TA’ed an undergraduate functional programming course and it was the
 saddest thing. In came around sixty smart students, at least some of whom were eager to
 learn. Over the course of 10 weeks, the only thing anyone learned was that
 functional programming is a) hard, b) useless and c) not something they want to
@@ -1234,8 +1224,7 @@ side effects.</p>]]></description>
 <item>
     <title>The Ideal Package Manager</title>
     <link>https://hmac.dev/posts/2022-06-08-the-ideal-package-manager.html</link>
-    <description><![CDATA[<h1 id="the-ideal-package-manager">The Ideal Package Manager</h1>
-<p>These days, every language has its own package manager. Each has their strengths
+    <description><![CDATA[<p>These days, every language has its own package manager. Each has their strengths
 and weaknesses, and I like to think that with each generation of language we get
 a bit better at designing our package management systems. Nonetheless, none is
 perfect. So here’s an opinionated list of features that would make the ideal
@@ -1594,8 +1583,7 @@ itself, and definitely out of scope of this post!</p>]]></description>
 <item>
     <title>Recursion with Context</title>
     <link>https://hmac.dev/posts/2019-12-15-recursion-with-context.html</link>
-    <description><![CDATA[<h1 id="recursion-with-context">Recursion with Context</h1>
-<p>Whilst writing a source code formatter for <a href="https://github.com/hmac/lam">Lam</a> I
+    <description><![CDATA[<p>Whilst writing a source code formatter for <a href="https://github.com/hmac/lam">Lam</a> I
 stumbled into the problem of when to add parentheses to expressions. I was
 printing Haskell style type signatures, which sometimes need parentheses to
 indicate precedence. For example, <code>f a b</code> is interpreted as <code>f(a, b)</code> whereas <code>f (a b)</code> is interpreted as <code>f(a(b))</code>.</p>
@@ -1714,8 +1702,7 @@ this was an abstract document type from a pretty printing library.<a href="#fnre
 <item>
     <title>Parser Combinators in Ruby</title>
     <link>https://hmac.dev/posts/2019-05-19-ruby-parser-combinators.html</link>
-    <description><![CDATA[<h1 id="parser-combinators-in-ruby">Parser Combinators in Ruby</h1>
-<p>Parser combinators are a technique common in FP languages for writing parsers - programs
+    <description><![CDATA[<p>Parser combinators are a technique common in FP languages for writing parsers - programs
 that convert textual input into a data structure native to the language. An ubiquitous
 example is a JSON parser, which almost every modern language has. Parser combinators are
 small building blocks that you compose together to form larger parsers. They’re nice for a
@@ -2211,8 +2198,7 @@ pure Ruby implementation.<a href="#fnref2" class="footnote-back" role="doc-backl
 <item>
     <title>Evaluating the Untyped Lambda Calculus</title>
     <link>https://hmac.dev/posts/2019-05-15-evaluating-lambda-calculus.html</link>
-    <description><![CDATA[<h1 id="evaluating-the-untyped-lamda-calculus">Evaluating the Untyped Lamda Calculus</h1>
-<p>Recently I was working through some problems related to the Untyped Lambda Calculus and
+    <description><![CDATA[<p>Recently I was working through some problems related to the Untyped Lambda Calculus and
 was getting tired of reducing expressions by hand. I tried writing a small evaluator to
 help, and was surprised how straightforward it turned out to be. The evaluator is only 40
 lines or so - easily small enough to fit in a blog post. So here it is! The source for
@@ -2301,8 +2287,7 @@ play around with the different lambda calculi <a href="https://hmac.dev/lc/index
 <item>
     <title>Implementing A Functional Language Part II: Graph Reduction</title>
     <link>https://hmac.dev/posts/2019-03-09-graph-reduction.html</link>
-    <description><![CDATA[<h1 id="implementing-a-functional-language-ii-graph-reduction">Implementing a Functional Language II: Graph Reduction</h1>
-<p>This is part 2 of a series in implementing a functional language. The introduction is
+    <description><![CDATA[<p>This is part 2 of a series in implementing a functional language. The introduction is
 <a href="2019-03-02-implementing-a-functional-language.html">here</a>.</p>
 <hr />
 <p>Every compilation strategy we will cover in this series will be based on the same core
@@ -3873,8 +3858,7 @@ tree. So for simplicity we’ll refer to everything as a graph.<a href="#fnref1"
 <item>
     <title>Implementing a Functional Language: Parsing Core</title>
     <link>https://hmac.dev/posts/2019-03-08-parsing-core.html</link>
-    <description><![CDATA[<h1 id="implementing-a-functional-language-parsing-core">Implementing a Functional Language: Parsing Core</h1>
-<p>This is an appendix to a series in implementing a functional language. The introduction is
+    <description><![CDATA[<p>This is an appendix to a series in implementing a functional language. The introduction is
 <a href="2019-03-02-implementing-a-functional-language.html">here</a>. This is a literate Haskell file - you can download the source
 <a href="https://github.com/hmac/hmac.github.io/blob/src/posts/2019-03-08-parsing-core.lhs">here</a>. To load it into GHCi and play around, you can use the following command
 (you’ll need the <a href="https://github.com/hmac/hmac.github.io/blob/src/posts/2019-03-03-the-core-language.lhs">source</a> for the <code>Core.Language</code> module as well):</p>
@@ -4018,8 +4002,7 @@ infinitely on <code>f</code>.</p>
 <item>
     <title>Implementing A Functional Language Part I: The Core Language</title>
     <link>https://hmac.dev/posts/2019-03-03-the-core-language.html</link>
-    <description><![CDATA[<h1 id="implementing-a-functional-language-i-the-core-language">Implementing a Functional Language I: The Core Language</h1>
-<p>This is part 1 of a series in implementing a functional language. The introduction is
+    <description><![CDATA[<p>This is part 1 of a series in implementing a functional language. The introduction is
 <a href="2019-03-02-implementing-a-functional-language.html">here</a>. This is a literate Haskell file - you can download the source
 <a href="https://github.com/hmac/hmac.github.io/blob/src/posts/2019-03-03-the-core-language.lhs">here</a>.
 To load it into GHCi and play around, you can use the following command:</p>
@@ -4268,8 +4251,7 @@ see Chapter 5 of <a href="https://www.microsoft.com/en-us/research/publication/t
 <item>
     <title>Implementing a Functional Language: Printing Core</title>
     <link>https://hmac.dev/posts/2019-03-03-printing-core.html</link>
-    <description><![CDATA[<h1 id="implementing-a-functional-language-printing-core">Implementing a Functional Language: Printing Core</h1>
-<p>This is an appendix to a series in implementing a functional language. The introduction is
+    <description><![CDATA[<p>This is an appendix to a series in implementing a functional language. The introduction is
 <a href="2019-03-02-implementing-a-functional-language.html">here</a>. This is a literate Haskell file - you can download the source
 <a href="https://github.com/hmac/hmac.github.io/blob/src/posts/2019-03-03-printing-core.lhs">here</a>. To load it into GHCi and play around, you can use the following command
 (you’ll need the <a href="https://github.com/hmac/hmac.github.io/blob/src/posts/2019-03-03-the-core-language.lhs">source</a> for the <code>Core.Language</code> module as well):</p>
@@ -4333,8 +4315,7 @@ short and quite readable.</p>]]></description>
 <item>
     <title>Implementing A Functional Language</title>
     <link>https://hmac.dev/posts/2019-03-02-implementing-a-functional-language.html</link>
-    <description><![CDATA[<h1 id="implementing-a-functional-language">Implementing A Functional Language</h1>
-<p>This is the first in a series of posts on implementing a simple functional language. A
+    <description><![CDATA[<p>This is the first in a series of posts on implementing a simple functional language. A
 typical functional language compiler goes through the following steps to turn the code you
 write into a binary you run:</p>
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>

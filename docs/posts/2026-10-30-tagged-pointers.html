@@ -7,188 +7,19 @@
   <link rel="stylesheet" href="../css/syntax.css" />
   <link rel="alternate" type="application/atom+xml" title="hmac.dev" href="../atom.xml" />
   <link rel="alternate" type="application/rss+xml" title="hmac.dev" href="../rss.xml" />
-  <style>
-    @font-face {
-      font-family: "Latin Modern Math";
-      src: url("/fonts/latinmodern-math.woff2") format("woff2");
-    }
-
-    math {
-      font-family: "Latin Modern Math", math;
-    }
-
-    html {
-      height: 100%;
-    }
-
-    body {
-      height: 100%;
-      background-color: #fff;
-      margin: 0px 0px 0px 0px;
-    }
-
-    .main {
-      min-height: 100%;
-      max-width: 900px;
-      font-family: Helvetica Neue;
-      font-size: 16px;
-      line-height: 2em;
-    }
-
-    .content {
-      margin: 0px auto 0px auto;
-      padding-bottom: 8px;
-      padding-left: 10px;
-      padding-right: 10px;
-      color: #333;
-      font-size: 1.1em;
-    }
-
-    code:not(.sourceCode) {
-      background-color: #fffdf9;
-      color: #444;
-    }
-
-    .content pre {
-      background-color: #f7f5ef;
-      padding: 12px 16px;
-      overflow-x: auto;
-      border-radius: 4px;
-      line-height: 1.5;
-    }
-
-    .content pre code {
-      background-color: transparent;
-      font-size: 0.8em;
-      background-color: #f7f5ef;
-    }
-
-    /* Break out of the text column: 80% of the viewport, but never narrower
-       than the column itself. */
-    .content img.wide {
-      display: block;
-      width: max(100%, 80vw);
-      max-width: none;
-      position: relative;
-      left: 50%;
-      transform: translateX(-50%);
-    }
-
-    div.sourceCode {
-      padding: 5px;
-    }
-
-    @media (min-width: 701px) {
-      .main {
-        margin: 0px auto 0px auto;
-      }
-    }
-
-    @media (max-width: 700px) {
-      .main {
-        margin: 0px 0px 0px 0px;
-      }
-
-      .content {
-        max-width: 600px;
-        margin: 0px auto 0px auto;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .main {
-        margin: 0px 0px 0px 0px;
-      }
-
-      .content {
-        max-width: 700px;
-        margin: 0px 8px 0px 8px;
-      }
-
-      .sourceCode {
-        font-size: 13px;
-      }
-    }
-
-    h1,
-    h2,
-    h3 {
-      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-      font-weight: normal;
-    }
-
-    ol#post-list {
-      list-style-type: none
-    }
-
-    #header {
-      border-bottom: 1px solid black;
-      padding: 10px 0px 10px 0px;
-      position: relative;
-      min-height: 30px;
-    }
-
-    #header a {
-      text-decoration: none;
-    }
-
-    #header #back {
-      position: absolute;
-      left: 0;
-    }
-
-    #header #date {
-      position: absolute;
-      right: 1em;
-    }
-
-    #header #name {
-      position: absolute;
-      right: 1em;
-    }
-
-    a {
-      text-decoration: none;
-      color: #e6851f;
-    }
-
-    a:visited {
-      text-decoration: none;
-      color: #e6851f;
-    }
-
-    a:hover {
-      text-decoration: none;
-      color: #233248;
-    }
-
-    .post-link {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 1em;
-    }
-
-    .post-date {
-      color: #555;
-      font-size: 0.7em;
-      white-space: nowrap;
-    }
-
-    .project p {
-      margin-left: 1em;
-    }
-  </style>
+  <link rel="stylesheet" href="../css/site.css" />
 </head>
   <body>
     <div class="main">
       <div id="header">
-        <a id="back" href="../">↩</a>
-        <div id="date">October 30, 2026</div>
+        <a id="back" href="../">hmac.dev</a>
       </div>
       <div class="content">
-        <h1 id="some-things-you-can-do-with-pointers">Some things you can do with pointers</h1>
-<p>Pointers are big! You can fit a lot in 8 bytes. Here are some cool things people have done with them.</p>
+        <div class="title-block">
+          <h1>Things you can do with pointers</h1>
+          <span class="date">October 30, 2026</span>
+        </div>
+        <p>Pointers are big! You can fit a lot in 8 bytes. Here are some cool things people have done with them.</p>
 <h2 id="store-numbers">Store numbers</h2>
 <p>Numbers can be stored in many different ways, because there are many kinds of numbers. JS has two numeric types: <a href="https://262.ecma-international.org/#sec-ecmascript-language-types-number-type">Number</a> and <a href="https://262.ecma-international.org/#sec-ecmascript-language-types-bigint-type">BigInt</a>. Number is a double-precision floating point type, so in principal it only requires 8 bytes of space, but most JS engines will allocate numbers on the heap along with metadata that allows them to look up methods and properties dynamically. This is pretty typical of any dynamic language. In the V8 Javascript engine, a Number is stored on the heap as an 8 byte header followed by 8 bytes holding the actual number. In many scenarios this can be very wasteful: if we’re only dealing with smallish integers and ordinary arithmetic operations, we don’t need the extra space or dynamism. V8 mitigates this by defining a type <code>Smi</code> (small integer) which holds any integer that fits in 32 bits. An <code>Smi</code> looks like this:</p>
 <pre><code>            |----- 32 bits -----|----- 32 bits -----|

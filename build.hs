@@ -83,13 +83,19 @@ pandocGraphvizCompiler :: Compiler (Item String)
 pandocGraphvizCompiler = pandocCompilerWithTransform
     readerOptions
     defaultHakyllWriterOptions { writerHTMLMathMethod = MathML }
-    graphViz
+    (dropTitle . graphViz)
 
 -- Without implicit figures, ![alt](img) is just an <img> with alt text and
 -- no visible caption.
 readerOptions :: ReaderOptions
 readerOptions = defaultHakyllReaderOptions
   { readerExtensions = disableExtension Ext_implicit_figures (readerExtensions defaultHakyllReaderOptions) }
+
+-- The page template renders the title (and date) from the metadata, so drop a
+-- leading level-1 heading from the body to avoid showing it twice.
+dropTitle :: Pandoc -> Pandoc
+dropTitle (Pandoc meta (Header 1 _ _ : blocks)) = Pandoc meta blocks
+dropTitle doc = doc
 
 graphViz :: Pandoc -> Pandoc
 graphViz = walk codeBlock
