@@ -21,7 +21,7 @@ main =
     match "CNAME" $ do
         route   idRoute
         compile copyFileCompiler
-    match ("lc/**" .||. "eval-game/**") $ do
+    match ("lc/**" .||. "eval-game/**" .||. "fonts/*") $ do
         route   idRoute
         compile copyFileCompiler
     match "images/*" $ do
@@ -82,7 +82,7 @@ feedConfig = FeedConfiguration
 pandocGraphvizCompiler :: Compiler (Item String)
 pandocGraphvizCompiler = pandocCompilerWithTransform
     readerOptions
-    defaultHakyllWriterOptions
+    defaultHakyllWriterOptions { writerHTMLMathMethod = MathML }
     graphViz
 
 -- Without implicit figures, ![alt](img) is just an <img> with alt text and
