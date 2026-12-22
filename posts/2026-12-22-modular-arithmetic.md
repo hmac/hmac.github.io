@@ -37,7 +37,7 @@ $$
 
 (where $\frac{a}{N}$ is exact integer division, rounding to 0).
 
-But division on a CPU is really expensive. For example on Skylake a 64-bit DIV instruction has a latency of 88 cycles, compared to 3 cycles for a 64-bit MUL and 1 cycle for an ADD. So if we can find a way to replace division with multiplication and addition, we'll get a big speedup.
+But division on a CPU is really expensive. For example on Skylake a 64-bit `DIV` instruction has a latency of 88 cycles[^1], compared to 3 cycles for a 64-bit `MUL` and 1 cycle for an `ADD`. So if we can find a way to replace division with multiplication and addition, we'll get a big speedup.
 
 One way to speed up multiplication is to transform the arguments into a different form which admits a more efficient multiplication algorithm, *Montgomery form*. The Montgomery form of a number $A$ is $A' = R A \mod N$. $R$ is a constant that we must choose such that $\gcd(N,R) = 1$, i.e. $N$ and $R$ have no common divisors. This is also known as "$N$ is *coprime* to $R$".
 
@@ -103,3 +103,5 @@ I barely scratched the surface of this topic, it is huge and very mathy. Some re
 
 - [Modern Computer Arithmetic]([https://doi.org/10.1017/CBO9780511921698](https://doi.org/10.1017/CBO9780511921698))
 - [Handbook of Applied Cryptography](https://cacr.uwaterloo.ca/hac/)
+
+[^1]: [https://www.agner.org/optimize/instruction_tables.pdf](https://www.agner.org/optimize/instruction_tables.pdf)
